@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/preloader.css" />
   <script>try { if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen"); } catch (e) {}</script>
-  <link rel="stylesheet" href="./css/styles.css?v=20261231e" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261231k" />
   <link rel="stylesheet" href="./css/ai-assistant.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "GeoProcess Consulting", "url": "https://geoprocessconsulting.in/", "email": "contact@geoprocessconsulting.in", "sameAs": ["https://www.linkedin.com/company/geoprocess-consulting"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why choose GeoProcess Consulting?", "acceptedAnswer": {"@type": "Answer", "text": "Actionable intelligence, unmatched precision, deep utility & AEC domain expertise, and proactive cost savings. Our 40+ geospatial specialists (5\u201320 years of experience) combine AI-assisted automation with disciplined human-in-the-loop QA/QC to turn complex raw point clouds into zero-rework engineering deliverables."}}, {"@type": "Question", "name": "What services and native formats do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "We cover all eight core geospatial disciplines: LiDAR Processing & Classification, Scan-to-BIM (LOD 300\u2013500), UAV Photogrammetry, GIS Mapping, 2D/3D CAD Conversion, 3D Mapping & Terrain, Mobile Mapping (MLS), and WebGIS Solutions\u2014delivering natively in LAS/LAZ, E57, RCP, GeoTIFF, DWG/DXF/DGN, RVT/IFC, .gdb, .gpkg, and PostGIS."}}, {"@type": "Question", "name": "What is Danger-Zone Detection for Tree Pruning?", "acceptedAnswer": {"@type": "Answer", "text": "Using airborne or mobile LiDAR point clouds, we classify conductors, towers, ground, and surrounding vegetation tiers to calculate exact 3D clearance envelopes, future growth buffers, and tree fall-in strike zones\u2014giving utility teams prioritized span-by-span pruning maps to prevent outages and wildfires."}}, {"@type": "Question", "name": "What is Advanced Classification & 3D Vectorization?", "acceptedAnswer": {"@type": "Answer", "text": "Beyond standard bare-earth filtering, we perform multi-class ASPRS and custom infrastructure segmentation (buildings, bridges, catenary wires, poles, curbs, signage) and extract survey-grade 3D breaklines, CAD drawings, and parametric BIM geometry."}}, {"@type": "Question", "name": "How long does a typical project take and can we run a pilot?", "acceptedAnswer": {"@type": "Answer", "text": "Our engineering leads respond within 4 business hours and can kick off a pilot tile within 24\u201348 hours. Turnaround scales with area, point density, and LOD\u2014from 2\u20134 days for corridor pilots to predictable weekly batch deliveries for multi-hundred-kilometer programs."}}]}]}</script>
 </head>
@@ -592,6 +592,61 @@
   </div>
 </section>
 
+<!-- 5B. INTERACTIVE SPATIAL INSPECTOR (Pure CSS/JS, 60fps — Nodes 01-05) -->
+<section class="section surface-white" id="spatial-inspector">
+  <div class="container-wide">
+    <div class="section-header reveal">
+      <span class="mono-tag">[INTERACTIVE SPATIAL INSPECTOR // ASPRS QA TELEMETRY]</span>
+      <h2 class="section-title">Inspect Every Classified Layer <span class="gradient-text">at Engineering Tolerance.</span></h2>
+      <p class="section-subtitle">Click pulsing nodes 01&ndash;05 on the classified corridor scan to switch ASPRS layer readouts, horizontal/vertical RMSE tolerances, and deliverable formats with zero lag.</p>
+    </div>
+
+    <div class="spatial-inspector-grid">
+      <div class="spatial-hotspot-stage reveal" id="spatial-hotspot-stage">
+        <span class="spatial-stage-badge"><span class="live-dot"></span>INTERACTIVE SCAN // CLICK NODES 01&ndash;05</span>
+        <img src="./assets/images/powerline-new.png" alt="Classified high-voltage LiDAR powerline corridor scan" loading="lazy" decoding="async" />
+        <button type="button" class="spatial-hotspot-btn active" data-hotspot="tower" style="left:28%;top:34%;" aria-label="Inspect Transmission Tower" aria-pressed="true">01</button>
+        <button type="button" class="spatial-hotspot-btn" data-hotspot="conductor" style="left:56%;top:29%;" aria-label="Inspect High-Voltage Conductors" aria-pressed="false">02</button>
+        <button type="button" class="spatial-hotspot-btn" data-hotspot="canopy" style="left:75%;top:56%;" aria-label="Inspect Encroaching Canopy" aria-pressed="false">03</button>
+        <button type="button" class="spatial-hotspot-btn" data-hotspot="ground" style="left:42%;top:76%;" aria-label="Inspect Bare-Earth Terrain" aria-pressed="false">04</button>
+        <button type="button" class="spatial-hotspot-btn" data-hotspot="substation" style="left:18%;top:66%;" aria-label="Inspect Corridor Infrastructure" aria-pressed="false">05</button>
+      </div>
+
+      <aside class="spatial-hud-card reveal" id="spatial-hud-card" aria-live="polite">
+        <div>
+          <span class="mono-tag" id="hud-code" style="margin-bottom:10px;">ASPRS CLASS 15 // TRANSMISSION STRUCTURE</span>
+          <h3 id="hud-title" style="font-size:1.38rem;color:#ffffff;margin-bottom:10px;">Transmission Tower &amp; Insulator Extraction</h3>
+          <p id="hud-desc" style="color:var(--gp-muted-dark);font-size:0.93rem;line-height:1.65;">Full 3D structural modeling of lattice towers, poles, cross-arms, and insulator attachment points extracted directly from high-density airborne and mobile LiDAR.</p>
+        </div>
+
+        <div class="hud-metrics-grid">
+          <div class="hud-metric-cell">
+            <span>Horizontal RMSE</span>
+            <strong id="hud-h-rmse">&plusmn;1.5 cm</strong>
+          </div>
+          <div class="hud-metric-cell">
+            <span>Vertical RMSE</span>
+            <strong id="hud-v-rmse">&plusmn;2.0 cm</strong>
+          </div>
+          <div class="hud-metric-cell">
+            <span>Output Formats</span>
+            <strong id="hud-formats">DWG / DXF / IFC / LAS</strong>
+          </div>
+          <div class="hud-metric-cell">
+            <span>QA Verification</span>
+            <strong id="hud-qa">Automated + Senior Audit</strong>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="hud-link" href="./lidar.html" class="btn btn-cyan">Explore Workflow <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button type="button" class="btn btn-outline-light" data-open-quote>Request Sample Quote</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- 6. FLAGSHIP UTILITY CAPABILITY (#06131b Dark Earth-Tech Glass Panel) -->
 <section class="section surface-dark bg-space-grid">
   <div class="container-wide">
@@ -971,5 +1026,6 @@
   <script src="./js/ai-config.js" defer></script>
   <script src="./js/ai-assistant.js" defer></script>
   
+  <script src="./js/spatial-hotspots.js?v=20261231k" defer></script>
 </body>
 </html>
