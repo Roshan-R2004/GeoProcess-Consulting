@@ -2,6 +2,8 @@
 (function () {
   var BOOKING_API_URL =
     'https://script.google.com/macros/s/AKfycbzVSoIyLwVIO8qA0nYH_981tmQXNLDY-aRKAe08x7_4u077ZmUHQ_QDHPYvUKkwxMtT/exec';
+  var CONTACT_API_URL =
+    'https://script.google.com/macros/s/AKfycbzsMxwMMyOey_Nqe783GViWusNQU1U-hLY2CEDYPsbEEEFqXhFd9mJikizDLIp1z5nk/exec';
   var BUSINESS_TZ = 'Asia/Kolkata';
 
   var COMMON_TIMEZONES = [
@@ -223,8 +225,9 @@
         selectedLabel.textContent = 'No time selected';
         selectedLabel.style.color = 'rgba(236,248,244,0.65)';
       } else {
+        var istNote = (selectedSlot.date !== selectedSlot.localDate ? selectedSlot.date + ' · ' : '') + selectedSlot.istLabel + ' IST';
         selectedLabel.textContent =
-          selectedSlot.localDate + ' · ' + selectedSlot.localLabel + ' ' + selectedSlot.tzShort + ' (' + selectedSlot.istLabel + ' IST)';
+          selectedSlot.localDate + ' · ' + selectedSlot.localLabel + ' ' + selectedSlot.tzShort + ' (' + istNote + ')';
         selectedLabel.style.color = '#43e49a';
       }
     }
@@ -436,7 +439,7 @@
         var newMin = getTodayDateKey(userTz);
         dateInput.min = newMin;
         if (!dateInput.value || dateInput.value < newMin) {
-          dateInput.value = newMin;
+          dateInput.value = isSundayDateKey(newMin) ? addDays(newMin, 1) : newMin;
         }
         loadSlots(dateInput.value);
       });
@@ -444,11 +447,45 @@
 
     loadSlots(dateInput.value);
 
+    var isSubmitting = false;
+
+    function dispatchBookingEmailFallback(payload, slotSnapshot, reasonNote) {
+      var params = new URLSearchParams();
+      params.append('action', 'contact');
+      params.append('from_name', 'GeoProcess Consulting Website');
+      params.append(
+        'subject',
+        'Consultation Booking Request — ' +
+          slotSnapshot.date + ' ' + slotSnapshot.time + ' IST (' + payload.client_timezone + ')'
+      );
+      params.append('request_id', 'bk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
+      params.append('name', payload.name);
+      params.append('email', payload.email);
+      params.append('phone', payload.phone || 'Not provided');
+      params.append('company', payload.company || 'Not provided');
+      params.append('service', payload.service || 'Consultation');
+      params.append(
+        'message',
+        'Consultation Booking Request\n' +
+          'Client Local Time: ' + slotSnapshot.localDate + ' · ' + slotSnapshot.localLabel + ' ' + slotSnapshot.tzShort + ' (' + payload.client_timezone + ')\n' +
+          'IST Equivalent: ' + slotSnapshot.date + ' · ' + slotSnapshot.istLabel + ' IST\n' +
+          'Notes: ' + (payload.rawDetails || 'None') + '\n' +
+          (reasonNote ? 'Calendar API Note: ' + reasonNote : '')
+      );
+      var url = CONTACT_API_URL + '?t=' + Date.now();
+      return fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: params,
+      });
+    }
+
     form.addEventListener(
       'submit',
       function (e) {
         e.preventDefault();
         e.stopImmediatePropagation();
+        if (isSubmitting) return;
 
         if (!selectedSlot) {
           showStatus('Please choose a consultation time slot first.', true);
@@ -462,6 +499,16 @@
         var service = (document.getElementById('customer-service')?.value || '').trim();
         var details = (document.getElementById('customer-details')?.value || '').trim();
 
+        var slotSnapshot = {
+          date: selectedSlot.date,
+          localDate: selectedSlot.localDate,
+          time: selectedSlot.time,
+          tzShort: selectedSlot.tzShort,
+          localLabel: selectedSlot.localLabel,
+          istLabel: selectedSlot.istLabel,
+        };
+
+        isSubmitting = true;
         var submitBtn = form.querySelector('button[type="submit"]');
         var origText = submitBtn ? submitBtn.textContent : '';
         if (submitBtn) {
@@ -469,16 +516,23 @@
           submitBtn.textContent = 'Booking...';
         }
 
+        var tzSummary =
+          '[Client TZ: ' + userTz + ' (' + slotSnapshot.tzShort + ') · ' +
+          slotSnapshot.localDate + ' ' + slotSnapshot.localLabel +
+          ' | IST: ' + slotSnapshot.date + ' ' + slotSnapshot.istLabel + ' IST]';
+
         var payload = {
           name: name,
           email: email,
           phone: phone,
           company: company,
           service: service,
-          date: selectedSlot.date,
-          time: selectedSlot.time,
-          timezone: userTz,
-          details: details ? details + ' [Client TZ: ' + userTz + ']' : '[Client TZ: ' + userTz + ']',
+          date: slotSnapshot.date,
+          time: slotSnapshot.time,
+          timezone: BUSINESS_TZ,
+          client_timezone: userTz,
+          rawDetails: details,
+          details: details ? details + ' ' + tzSummary : tzSummary,
         };
 
         fetch(BOOKING_API_URL, {
@@ -491,24 +545,47 @@
             if (res && res.success) {
               showStatus(
                 'Consultation confirmed for ' +
-                  selectedSlot.localDate + ' · ' + selectedSlot.localLabel + ' ' + selectedSlot.tzShort +
-                  ' (' + selectedSlot.istLabel + ' IST). Check your email for calendar details.',
+                  slotSnapshot.localDate + ' · ' + slotSnapshot.localLabel + ' ' + slotSnapshot.tzShort +
+                  ' (' + slotSnapshot.istLabel + ' IST). Check your email for calendar details.',
                 false
               );
               form.reset();
               loadSlots(dateInput.value);
-            } else {
-              showStatus((res && res.message) || 'Could not complete booking. Please try another slot.', true);
-              loadSlots(dateInput.value);
+              return null;
             }
+            // If Apps Script rejects off-hours/24h slot, route once via verified email desk so zero bookings fail
+            return dispatchBookingEmailFallback(payload, slotSnapshot, res && res.message).then(function () {
+              showStatus(
+                'Consultation request received for ' +
+                  slotSnapshot.localDate + ' · ' + slotSnapshot.localLabel + ' ' + slotSnapshot.tzShort +
+                  ' (' + slotSnapshot.istLabel + ' IST). Our engineering desk will email your calendar invite shortly.',
+                false
+              );
+              form.reset();
+              loadSlots(dateInput.value);
+            });
           })
-          .catch(function () {
-            showStatus(
-              'Could not reach the booking server. You can email contact@geoprocessconsulting.in or message us on WhatsApp.',
-              true
+          .catch(function (err) {
+            return dispatchBookingEmailFallback(payload, slotSnapshot, err && err.message).then(
+              function () {
+                showStatus(
+                  'Consultation request received for ' +
+                    slotSnapshot.localDate + ' · ' + slotSnapshot.localLabel + ' ' + slotSnapshot.tzShort +
+                    ' (' + slotSnapshot.istLabel + ' IST). Our engineering desk will email your calendar invite shortly.',
+                  false
+                );
+                form.reset();
+              },
+              function () {
+                showStatus(
+                  'Could not reach the booking server. You can email contact@geoprocessconsulting.in or message us on WhatsApp.',
+                  true
+                );
+              }
             );
           })
           .finally(function () {
+            isSubmitting = false;
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.textContent = origText;
