@@ -1,0 +1,3337 @@
+/* ==========================================================================
+   GeoProcess Consulting — 50/50 Hybrid Design System
+   50% GeoProcess Earth-Tech (#06131b, #041018, #43e49a, #55d5ff, Glass Panels)
+   50% Naksha Tech Editorial Teal/Ice-Blue (#D5EFF1, #E6F3F8, #2D6E8C, #4CF3FF)
+   Pure CSS3 — Zero Frameworks
+   ========================================================================== */
+
+:root {
+  /* Earth-Tech Dark Tokens (GeoProcess Consulting) */
+  --gp-bg: #06131b;
+  --gp-bg-deep: #041018;
+  --gp-surface: #0a1d26;
+  --gp-surface-2: #0d2630;
+  --gp-green: #19b77a;
+  --gp-green-bright: #43e49a;
+  --gp-blue: #22a9d6;
+  --gp-blue-bright: #55d5ff;
+  --gp-line: rgba(129, 210, 190, 0.18);
+  --gp-line-strong: rgba(129, 210, 190, 0.34);
+  --gp-text-dark: #ecf8f4;
+  --gp-muted-dark: #9bb4b4;
+  --gp-grad-text: linear-gradient(90deg, #43e49a 0%, #55d5ff 100%);
+  --gp-grad-cta: linear-gradient(135deg, #19b77a 0%, #43e49a 100%);
+  --gp-glass: linear-gradient(155deg, rgba(13, 38, 48, 0.84), rgba(6, 19, 27, 0.92));
+
+  /* Editorial Teal & Ice-Blue Tokens (Naksha Tech) */
+  --nt-teal: #2D6E8C;
+  --nt-teal-light: #2D8C9E;
+  --nt-teal-grad: linear-gradient(135deg, #2D6E8C 0%, #2D8C9E 100%);
+  --nt-cyan: #4CF3FF;
+  --nt-cyan-hover: #6EC1E4;
+  --nt-navy: #0E1C29;
+  --nt-mint: #D5EFF1;
+  --nt-ice: #E6F3F8;
+  --nt-white: #FFFFFF;
+  --nt-heading: #040711;
+  --nt-body: #334155;
+  --nt-muted: #586675;
+  --nt-border: rgba(45, 110, 140, 0.16);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Layout */
+  --radius-pill: 100px;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --max-header: 1380px;
+  --max-wide: 1340px;
+  --max-std: 1250px;
+  --max-faq: 1040px;
+
+  /* Shadows & Motion */
+  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.36);
+  --shadow-card: 0 12px 30px rgba(14, 28, 41, 0.08);
+  --shadow-card-hover: 0 20px 44px rgba(45, 110, 140, 0.18);
+  --shadow-glow: 0 0 26px rgba(25, 183, 122, 0.34);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--nt-body);
+  background-color: var(--gp-bg);
+  line-height: 1.7;
+  font-size: 1.03rem;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ==========================================================================
+   Background Textures (Naksha Topo + GeoProcess Space Grid)
+   ========================================================================== */
+.bg-topo {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-topo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/Contour.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bg-space-grid {
+  background-image:
+    linear-gradient(rgba(85, 213, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 228, 154, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Surface Helpers */
+.surface-dark {
+  background-color: var(--gp-bg);
+  color: var(--gp-text-dark);
+}
+
+.surface-deep {
+  background-color: var(--gp-bg-deep);
+  color: var(--gp-text-dark);
+}
+
+.surface-mint {
+  background-color: var(--nt-mint);
+  color: var(--nt-body);
+}
+
+.surface-ice {
+  background-color: var(--nt-ice);
+  color: var(--nt-body);
+}
+
+.surface-white {
+  background-color: var(--nt-white);
+  color: var(--nt-body);
+}
+
+/* Containers & Sections */
+.container-wide {
+  width: 100%;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-std);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-faq {
+  width: 100%;
+  max-width: var(--max-faq);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+  position: relative;
+}
+
+.section-compact {
+  padding: 62px 0;
+  position: relative;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--nt-heading);
+}
+
+.surface-dark h1,
+.surface-dark h2,
+.surface-dark h3,
+.surface-dark h4,
+.surface-deep h1,
+.surface-deep h2,
+.surface-deep h3,
+.surface-deep h4,
+.hero h1,
+.hero h2,
+.hero h3 {
+  color: var(--gp-text-dark);
+}
+
+.gradient-text {
+  background: var(--gp-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* GeoProcess Mono Eyebrow Tags */
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 16px;
+  color: var(--nt-teal);
+  background: rgba(45, 110, 140, 0.11);
+  border: 1px solid rgba(45, 110, 140, 0.22);
+}
+
+.surface-dark .mono-tag,
+.surface-deep .mono-tag,
+.hero .mono-tag {
+  color: var(--gp-green-bright);
+  background: rgba(67, 228, 154, 0.1);
+  border: 1px solid rgba(67, 228, 154, 0.28);
+}
+
+.section-header {
+  max-width: 800px;
+  margin-bottom: 48px;
+}
+
+.section-header.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--nt-muted);
+  line-height: 1.75;
+}
+
+.surface-dark .section-subtitle,
+.surface-deep .section-subtitle {
+  color: var(--gp-muted-dark);
+}
+
+/* Glass Panel (GeoProcess signature) */
+.glass-panel {
+  background: var(--gp-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--gp-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ==========================================================================
+   Buttons & Pill CTAs (Fusing GeoProcess Emerald + Naksha Electric Cyan)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-emerald {
+  background: var(--gp-grad-cta);
+  color: #041018;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-emerald:hover {
+  box-shadow: 0 0 34px rgba(67, 228, 154, 0.5);
+}
+
+.btn-cyan {
+  background: var(--nt-cyan);
+  color: #031724;
+  box-shadow: 0 8px 24px rgba(76, 243, 255, 0.28);
+}
+
+.btn-cyan:hover {
+  background: var(--nt-cyan-hover);
+}
+
+.btn-teal {
+  background: var(--nt-teal-grad);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(45, 110, 140, 0.26);
+}
+
+.btn-teal:hover {
+  filter: brightness(1.08);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gp-text-dark);
+  border: 1.5px solid rgba(129, 210, 190, 0.36);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--gp-green-bright);
+  color: var(--gp-green-bright);
+  background: rgba(67, 228, 154, 0.09);
+}
+
+.btn-outline-teal {
+  background: transparent;
+  color: var(--nt-teal);
+  border: 1.5px solid var(--nt-teal);
+}
+
+.btn-outline-teal:hover {
+  background: var(--nt-teal);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Floating Rounded Header (Naksha Bottom Radii × GeoProcess Dark Glass)
+   Fixes: whitespace-nowrap on Study Hub, no double-active FAQs, auto-close dropdown
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.header-bar {
+  pointer-events: auto;
+  max-width: var(--max-header);
+  margin: 16px auto 0;
+  background: rgba(4, 16, 24, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  gap: 16px;
+  transition: background-color 0.25s ease, padding 0.25s ease, margin 0.25s ease;
+}
+
+.site-header.scrolled .header-bar {
+  background: rgba(4, 16, 24, 0.96);
+  padding: 9px 22px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-logo-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(67, 228, 154, 0.1);
+  border: 1px solid rgba(67, 228, 154, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.brand-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.brand-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--gp-green-bright);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(236, 248, 244, 0.86);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gp-green-bright);
+  background: rgba(67, 228, 154, 0.1);
+}
+
+.nav-link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+.nav-item.has-dropdown.open>.nav-link svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -40px;
+  min-width: 500px;
+  background: #081822;
+  border-radius: 16px;
+  border: 1px solid var(--gp-line-strong);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  padding: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease), visibility 0.22s;
+  z-index: 1100;
+}
+
+.nav-item.has-dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.dropdown-link {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-link strong {
+  font-size: 0.86rem;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+
+.dropdown-link span {
+  font-size: 0.75rem;
+  color: var(--gp-muted-dark);
+}
+
+.dropdown-link:hover {
+  background: rgba(67, 228, 154, 0.1);
+}
+
+.dropdown-link:hover strong {
+  color: var(--gp-green-bright);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-actions .btn {
+  padding: 9px 16px;
+  font-size: 0.82rem;
+}
+
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(67, 228, 154, 0.14);
+  border: 1px solid rgba(67, 228, 154, 0.3);
+  color: var(--gp-green-bright);
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(4, 16, 24, 0.72);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.mobile-drawer.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(340px, 88vw);
+  height: 100%;
+  background: #071620;
+  border-left: 1px solid var(--gp-line);
+  padding: 22px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--gp-text-dark);
+}
+
+.mobile-drawer.open .mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gp-line);
+}
+
+.mobile-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-list a {
+  display: block;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--gp-text-dark);
+}
+
+.mobile-nav-list a:hover,
+.mobile-nav-list a.active {
+  background: rgba(67, 228, 154, 0.14);
+  color: var(--gp-green-bright);
+}
+
+.mobile-sub-links {
+  padding-left: 12px;
+  border-left: 2px solid var(--gp-line);
+  margin: 4px 0 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-sub-links a {
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  color: var(--gp-muted-dark);
+}
+
+/* ==========================================================================
+   Hero Section (GeoProcess Video + Glow + Grid × Naksha Stat/Globe Card)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 94vh;
+  display: flex;
+  align-items: center;
+  padding: 136px 0 82px;
+  background-color: var(--gp-bg);
+  color: var(--gp-text-dark);
+  overflow: hidden;
+}
+
+.hero-subpage {
+  min-height: 54vh;
+  padding: 136px 0 68px;
+}
+
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.82;
+  filter: brightness(0.98) contrast(1.06) saturate(1.08);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 16, 24, 0.78) 0%, rgba(4, 16, 24, 0.46) 52%, rgba(4, 16, 24, 0.18) 100%),
+    linear-gradient(to bottom, rgba(4, 16, 24, 0.42) 0%, rgba(4, 16, 24, 0.12) 45%, rgba(4, 16, 24, 0.84) 100%);
+  z-index: 1;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.1vw, 3.55rem);
+  font-weight: 800;
+  line-height: 1.09;
+  margin-bottom: 20px;
+}
+
+.hero-lead {
+  font-size: 1.06rem;
+  line-height: 1.78;
+  color: rgba(236, 248, 244, 0.84);
+  margin-bottom: 30px;
+  max-width: 640px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+  max-width: 560px;
+}
+
+.hero-counter-box {
+  background: rgba(10, 29, 38, 0.72);
+  border: 1px solid var(--gp-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.hero-counter-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--gp-green-bright);
+  line-height: 1.15;
+}
+
+.hero-counter-box span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gp-muted-dark);
+  text-transform: uppercase;
+}
+
+/* Right Column: Naksha #0E1C29 Stat Card + GeoProcess Glass Panel + 3D Canvas Globe */
+.hero-stat-card {
+  padding: 26px;
+  border: 1px solid rgba(76, 243, 255, 0.25);
+}
+
+.globe-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 214px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: radial-gradient(circle at center, rgba(45, 140, 158, 0.24) 0%, rgba(4, 16, 24, 0.65) 75%);
+  border: 1px solid rgba(129, 210, 190, 0.14);
+}
+
+#globe-canvas {
+  width: 210px;
+  height: 210px;
+  cursor: grab;
+}
+
+#globe-canvas:active {
+  cursor: grabbing;
+}
+
+.globe-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--nt-cyan);
+  background: rgba(4, 16, 24, 0.85);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(76, 243, 255, 0.26);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gp-green-bright);
+  margin-right: 6px;
+  box-shadow: 0 0 8px var(--gp-green-bright);
+}
+
+.hero-stat-highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--gp-line);
+}
+
+.hero-stat-highlight .big-num {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--nt-cyan);
+  line-height: 1;
+}
+
+.hero-stat-highlight .big-label {
+  font-size: 0.9rem;
+  color: var(--gp-text-dark);
+  font-weight: 600;
+}
+
+.mini-spec-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-spec {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(129, 210, 190, 0.14);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.mini-spec strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--gp-green-bright);
+  margin-bottom: 2px;
+}
+
+.mini-spec span {
+  font-size: 0.75rem;
+  color: var(--gp-muted-dark);
+}
+
+/* ==========================================================================
+   Company Overview + 3 Naksha Teal Pillars + GeoProcess Pure CSS Marquee (#D5EFF1)
+   ========================================================================== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.pillar-card {
+  background: var(--nt-teal-grad);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 32px 26px;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.pillar-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--nt-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.pillar-card h3 {
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.pillar-card p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.94rem;
+}
+
+/* GeoProcess Pure-CSS Infinite Marquee */
+.marquee-wrapper {
+  overflow: hidden;
+  position: relative;
+  padding: 10px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 14px;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1px solid var(--nt-border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--nt-navy);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(14, 28, 41, 0.05);
+}
+
+.marquee-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gp-green);
+}
+
+/* ==========================================================================
+   Interactive 4-Stage Video Workflow (#041018 Dark Earth-Tech, P0 Bug Fixed!)
+   ========================================================================== */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.workflow-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wf-stage-btn {
+  text-align: left;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 29, 38, 0.72);
+  border: 1px solid var(--gp-line);
+  color: var(--gp-text-dark);
+  transition: all 0.25s var(--ease);
+}
+
+.wf-stage-btn:hover,
+.wf-stage-btn.active {
+  background: linear-gradient(135deg, rgba(25, 183, 122, 0.16), rgba(45, 110, 140, 0.24));
+  border-color: var(--gp-green-bright);
+  transform: translateX(4px);
+}
+
+.wf-stage-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gp-green-bright);
+  margin-bottom: 6px;
+}
+
+.wf-stage-btn h3 {
+  font-size: 1.12rem;
+  color: #FFFFFF;
+  margin-bottom: 5px;
+}
+
+.wf-stage-btn p {
+  font-size: 0.87rem;
+  color: var(--gp-muted-dark);
+  line-height: 1.55;
+}
+
+.wf-preview-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.video-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--gp-line);
+  background: #030b11;
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame video,
+.video-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wf-chip {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--nt-cyan);
+  background: rgba(76, 243, 255, 0.1);
+  border: 1px solid rgba(76, 243, 255, 0.24);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Core Capabilities Bento Matrix (#FFFFFF Naksha Surface × GeoProcess Bento)
+   All 8 Services Included!
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.bento-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1.5px solid var(--nt-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-card.span-8 {
+  grid-column: span 8;
+  background: linear-gradient(135deg, #06131b 0%, #102f39 100%);
+  color: var(--gp-text-dark);
+  border-color: rgba(67, 228, 154, 0.28);
+}
+
+.bento-card.span-8 h3 {
+  color: #FFFFFF;
+  font-size: 1.5rem;
+}
+
+.bento-card.span-8 p {
+  color: var(--gp-muted-dark);
+}
+
+.bento-card.span-8 .bento-module {
+  color: var(--gp-green-bright);
+}
+
+.bento-card.span-8 .card-arrow {
+  color: var(--nt-cyan);
+}
+
+.bento-card:not(.span-8):hover {
+  background: var(--nt-teal-grad);
+  border-color: transparent;
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.bento-card.span-8:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(25, 183, 122, 0.22);
+}
+
+.bento-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.bento-module {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--nt-teal);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--nt-mint);
+  color: var(--nt-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.28s ease;
+}
+
+.bento-card.span-8 .service-icon {
+  background: rgba(67, 228, 154, 0.14);
+  color: var(--gp-green-bright);
+}
+
+.bento-card:not(.span-8):hover .service-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--nt-cyan);
+}
+
+.bento-card h3 {
+  font-size: 1.22rem;
+  margin-bottom: 9px;
+  transition: color 0.28s ease;
+}
+
+.bento-card p {
+  font-size: 0.92rem;
+  color: var(--nt-muted);
+  flex: 1;
+  margin-bottom: 18px;
+  transition: color 0.28s ease;
+}
+
+.bento-card:not(.span-8):hover .bento-module {
+  color: var(--nt-cyan);
+}
+
+.bento-card:not(.span-8):hover h3 {
+  color: #FFFFFF;
+}
+
+.bento-card:not(.span-8):hover p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--nt-teal);
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.bento-card:not(.span-8):hover .card-arrow {
+  color: var(--nt-cyan);
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Deliverables Carousel & Teal Project Cards (#E6F3F8 — Naksha × GeoProcess)
+   Fixes GeoProcess's broken carousel DOM mutation bug!
+   ========================================================================== */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--nt-teal);
+  background: #FFFFFF;
+  border: 1px solid var(--nt-border);
+  transition: all 0.22s ease;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background: var(--nt-teal);
+  color: #FFFFFF;
+  border-color: var(--nt-teal);
+}
+
+.carousel-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--nt-border);
+  color: var(--nt-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+
+.carousel-arrow-btn:hover {
+  background: var(--nt-teal);
+  color: #FFFFFF;
+  border-color: var(--nt-teal);
+}
+
+.carousel-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+}
+
+.carousel-track .project-card {
+  flex: 0 0 calc(50% - 12px);
+  scroll-snap-align: start;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+/* Signature Naksha Tech Teal Card + Asymmetric Read More Button */
+.project-card {
+  background: var(--nt-teal-grad);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.project-thumb {
+  margin: 15px 15px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--gp-bg);
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.12);
+}
+
+.project-body {
+  padding: 20px 22px 64px;
+  flex: 1;
+}
+
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--nt-cyan);
+  margin-bottom: 8px;
+}
+
+.project-card h3 {
+  color: #FFFFFF;
+  font-size: 1.32rem;
+  margin-bottom: 8px;
+  line-height: 1.28;
+}
+
+.project-card p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+}
+
+.project-read-more {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--nt-cyan);
+  color: #031724;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 0 16px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.25s ease, padding-right 0.25s ease;
+}
+
+.project-read-more:hover {
+  background: var(--nt-cyan-hover);
+  padding-right: 30px;
+}
+
+/* ==========================================================================
+   Flagship Utility Capability (#06131b Glass Panel Split)
+   ========================================================================== */
+.flagship-panel {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 38px;
+  align-items: center;
+}
+
+.flagship-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.flagship-metric {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gp-line);
+  border-radius: 13px;
+  padding: 14px;
+}
+
+.flagship-metric strong {
+  display: block;
+  color: var(--gp-green-bright);
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.flagship-metric span {
+  font-size: 0.8rem;
+  color: var(--gp-muted-dark);
+}
+
+/* ==========================================================================
+   Insights / Study Hub (#D5EFF1 Mint Topo)
+   ========================================================================== */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.insight-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--nt-border);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.insight-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--gp-bg);
+}
+
+.insight-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.insight-card:hover .insight-thumb img {
+  transform: scale(1.08);
+}
+
+.insight-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.insight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.insight-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--nt-teal);
+  background: var(--nt-mint);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.insight-card h3 {
+  font-size: 1.14rem;
+  line-height: 1.35;
+  margin-bottom: 9px;
+}
+
+.insight-card p {
+  font-size: 0.9rem;
+  color: var(--nt-muted);
+  flex: 1;
+  margin-bottom: 14px;
+}
+
+.insight-link {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--nt-teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Native <details> FAQ Accordion (#E6F3F8 — GeoProcess Semantic + Naksha Polish)
+   ========================================================================== */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-details {
+  background: #FFFFFF;
+  border: 1px solid var(--nt-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-details[open] {
+  border-color: var(--nt-teal);
+  box-shadow: var(--shadow-card);
+}
+
+.faq-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--nt-heading);
+}
+
+.faq-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--nt-mint);
+  color: var(--nt-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-details[open] .faq-plus {
+  background: var(--nt-teal);
+  color: #FFFFFF;
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 0 24px 22px;
+  color: var(--nt-body);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Direct Engineering Desk & Live RFQ Terminal (#06131b — GeoProcess Fixed!)
+   ========================================================================== */
+.rfq-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.rfq-card {
+  padding: 32px;
+}
+
+.rfq-channel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gp-line);
+  margin-bottom: 12px;
+}
+
+.rfq-channel svg {
+  color: var(--gp-green-bright);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.rfq-channel strong {
+  display: block;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--gp-muted-dark);
+  text-transform: uppercase;
+}
+
+.rfq-channel a {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.rfq-channel a:hover {
+  color: var(--gp-green-bright);
+}
+
+/* Forms (Dark & Light variants) */
+.form-card {
+  background: #FFFFFF;
+  border: 1px solid var(--nt-border);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-card);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--nt-heading);
+}
+
+.surface-dark .form-group label,
+.surface-deep .form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--gp-muted-dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(45, 110, 140, 0.24);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--nt-heading);
+  background: #F8FCFD;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--nt-teal);
+  background: #FFFFFF;
+}
+
+.surface-dark .form-control,
+.surface-deep .form-control {
+  background: rgba(4, 16, 24, 0.72);
+  border-color: var(--gp-line);
+  color: #FFFFFF;
+}
+
+.surface-dark .form-control:focus,
+.surface-deep .form-control:focus {
+  border-color: var(--gp-green-bright);
+  background: rgba(4, 16, 24, 0.94);
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-status {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: rgba(25, 183, 122, 0.16);
+  color: var(--gp-green-bright);
+  border: 1px solid rgba(67, 228, 154, 0.36);
+}
+
+.form-card .form-status.success,
+.modal-dialog .form-status.success {
+  background: #E0F7F4;
+  color: #0D5C54;
+  border-color: #8CE0D4;
+}
+
+/* Booking Widget Slots (Full-Width 4-Column Dark Google Calendar Grid) */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 0.65fr 1.55fr;
+  gap: 32px;
+  align-items: start;
+}
+
+#time-slots {
+  display: block !important;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#time-slots>div {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100%;
+}
+
+#time-slots button {
+  width: 100%;
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(129, 210, 190, 0.22);
+  background: rgba(10, 29, 38, 0.72);
+  color: #ecf8f4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#time-slots button:hover {
+  border-color: rgba(67, 228, 154, 0.65);
+  background: rgba(16, 46, 58, 0.88);
+}
+
+@media (max-width: 1120px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  #time-slots>div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #time-slots>div {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================================
+   Footer (#041018 Deep Earth-Tech with Crisp Brand Visibility)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--gp-bg-deep);
+  border-top: 1px solid var(--gp-line);
+  padding: 64px 0 28px;
+  color: var(--gp-muted-dark);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 0.9fr 1.15fr;
+  gap: 36px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--gp-line);
+}
+
+.footer-brand-desc {
+  margin: 16px 0 20px;
+  font-size: 0.9rem;
+  max-width: 340px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--gp-line);
+  color: var(--gp-green-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+
+.social-btn:hover {
+  background: var(--gp-green-bright);
+  color: #041018;
+  transform: translateY(-2px);
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: var(--gp-muted-dark);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gp-green-bright);
+  padding-left: 4px;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.footer-contact-item svg {
+  color: var(--gp-green-bright);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.footer-contact-item a {
+  color: var(--gp-text-dark);
+}
+
+.footer-contact-item a:hover {
+  color: var(--nt-cyan);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   Modals, Subpage Splits, Videos, Email Menu & Scroll Reveal
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(4, 16, 24, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  color: var(--nt-body);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  position: relative;
+  transform: translateY(16px);
+  transition: transform 0.28s var(--ease);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+}
+
+.modal-backdrop.open .modal-dialog {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--nt-ice);
+  color: var(--nt-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--nt-teal);
+  color: #FFFFFF;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.96rem;
+}
+
+.feature-list li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gp-green);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.video-card {
+  background: #FFFFFF;
+  border: 1px solid var(--nt-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.video-card-body {
+  padding: 18px 20px;
+}
+
+.video-card-body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.video-card-body p {
+  font-size: 0.89rem;
+  color: var(--nt-muted);
+}
+
+/* Email Client Picker Menu */
+.gp-email-client-menu {
+  position: fixed;
+  z-index: 1600;
+  background: #081822;
+  border: 1px solid var(--gp-line-strong);
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  padding: 8px;
+  min-width: 230px;
+  display: none;
+  color: #FFFFFF;
+}
+
+.gp-email-client-menu.is-open,
+.gp-email-client-menu[data-open="true"] {
+  display: block;
+}
+
+.gp-email-client-menu__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--gp-muted-dark);
+  padding: 6px 10px;
+}
+
+.gp-email-client-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  text-align: left;
+  color: #FFFFFF;
+}
+
+.gp-email-client-menu button:hover {
+  background: rgba(67, 228, 154, 0.14);
+}
+
+.gp-email-client-menu__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(67, 228, 154, 0.14);
+  color: var(--gp-green-bright);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-email-client-menu__copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.gp-email-client-menu__copy strong {
+  font-size: 0.85rem;
+}
+
+.gp-email-client-menu__copy small {
+  font-size: 0.73rem;
+  color: var(--gp-muted-dark);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1200px) {
+
+  .nav-desktop,
+  .header-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 1080px) {
+
+  .hero-inner,
+  .workflow-grid,
+  .flagship-panel,
+  .rfq-grid,
+  .split-grid,
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-card,
+  .bento-card.span-8 {
+    grid-column: span 6;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+
+  .pillars-grid,
+  .insights-grid,
+  .projects-grid,
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-track .project-card {
+    flex: 0 0 88%;
+  }
+
+  .bento-card,
+  .bento-card.span-8 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .hero {
+    padding: 112px 0 60px;
+  }
+
+  .hero-counters,
+  .flagship-metrics,
+  .form-grid,
+  .mini-spec-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flagship-panel,
+  .rfq-card,
+  .form-card {
+    padding: 22px;
+  }
+}
+
+
+/* ==========================================================================
+   Exact GeoProcess Consulting Concentric Logo Pulse (matches geoprocessconsulting.in)
+   ========================================================================== */
+.gp-brand-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gp-brand-mark svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+@keyframes gpLogoPulse {
+
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 2px rgba(67, 228, 154, 0.45));
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 7px rgba(67, 228, 154, 0.95));
+  }
+}
+
+.gp-logo-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gpLogoPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-logo-pulse {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Service Technical Process Explainer Sections (Engineering Editorial Layout)
+   ========================================================================== */
+.tech-prose p {
+  font-size: 1.03rem;
+  line-height: 1.72;
+  color: var(--ink-body);
+  margin-bottom: 16px;
+}
+
+.tech-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.tech-standards-note {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(45, 110, 140, 0.08);
+  border-left: 3px solid var(--nt-teal);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-dark);
+}
+
+.tradeoff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.tradeoff-card {
+  background: var(--surface-white);
+  border: 1px solid rgba(45, 110, 140, 0.16);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.tradeoff-card.recommended {
+  background: linear-gradient(155deg, #0b2431 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(67, 228, 154, 0.35);
+  color: var(--gp-text);
+}
+
+.tradeoff-card.recommended h3 {
+  color: #ffffff;
+}
+
+.tradeoff-card.recommended p {
+  color: var(--gp-muted);
+}
+
+.tradeoff-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  background: rgba(45, 110, 140, 0.12);
+  color: var(--nt-teal);
+}
+
+.tradeoff-card.recommended .tradeoff-label {
+  background: rgba(67, 228, 154, 0.16);
+  color: var(--gp-emerald-bright);
+}
+
+.tradeoff-advisory {
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(45, 110, 140, 0.18);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.accuracy-banner {
+  background: rgba(11, 29, 41, 0.78);
+  border: 1px solid rgba(85, 213, 255, 0.24);
+  border-radius: 22px;
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 32px;
+  align-items: center;
+  backdrop-filter: blur(14px);
+}
+
+.accuracy-banner p {
+  color: var(--gp-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.accuracy-banner p:last-child {
+  margin-bottom: 0;
+}
+
+.accuracy-spec-box {
+  background: rgba(4, 16, 24, 0.65);
+  border: 1px solid rgba(67, 228, 154, 0.26);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.accuracy-spec-box h4 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gp-emerald-bright);
+  margin-bottom: 14px;
+}
+
+.accuracy-spec-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.accuracy-spec-box li {
+  font-size: 0.9rem;
+  color: var(--gp-text);
+  padding-left: 16px;
+  position: relative;
+}
+
+.accuracy-spec-box li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nt-cyan);
+}
+
+.capture-app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.editorial-list-card {
+  background: var(--surface-white);
+  border: 1px solid rgba(45, 110, 140, 0.14);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-list-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+  color: var(--ink-dark);
+}
+
+.pipeline-5-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.pipeline-step-card {
+  background: rgba(11, 29, 41, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.pipeline-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(67, 228, 154, 0.45);
+}
+
+.pipeline-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gp-emerald-bright);
+  letter-spacing: 0.08em;
+}
+
+.pipeline-step-card h3 {
+  font-size: 1.05rem;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.pipeline-step-card p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--gp-muted);
+  margin: 0;
+}
+
+.deliverables-cta-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.service-cta-card {
+  background: linear-gradient(155deg, #06131b 0%, #103242 58%, #2d6e8c 100%);
+  border-radius: 20px;
+  padding: 36px 32px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.service-cta-card h3 {
+  color: #ffffff;
+  font-size: 1.55rem;
+  margin: 0;
+}
+
+.service-cta-card p {
+  color: rgba(236, 248, 244, 0.86);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.service-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.video-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #06131b;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--gp-emerald-bright);
+}
+
+@media (max-width: 1120px) {
+  .pipeline-5-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .accuracy-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+
+  .tradeoff-grid,
+  .capture-app-grid,
+  .deliverables-cta-grid,
+  .pipeline-5-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accuracy-banner {
+    padding: 26px 22px;
+  }
+}
+
+
+/* ==========================================================================
+   Full-Bleed Video Hero, Dark Booking Slot Panel & Industries Grid
+   ========================================================================== */
+.hero-inner-full {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gp-emerald-bright);
+  margin-bottom: 18px;
+}
+
+.hero-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gp-emerald-bright);
+  box-shadow: 0 0 10px rgba(67, 228, 154, 0.9);
+}
+
+.hero-discipline-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 30px;
+}
+
+.hero-discipline-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: rgba(236, 248, 244, 0.92);
+  background: rgba(6, 19, 27, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 13px;
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.overview-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.industries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.industry-card {
+  background: rgba(10, 29, 38, 0.72);
+  border: 1px solid rgba(85, 213, 255, 0.18);
+  border-radius: 14px;
+  padding: 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ecf8f4;
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.industry-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(67, 228, 154, 0.55);
+}
+
+.industry-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gp-emerald-bright);
+  box-shadow: 0 0 10px rgba(67, 228, 154, 0.7);
+  flex-shrink: 0;
+}
+
+/* Dark Earth-Tech Booking Scheduler Panel (matches live Google Calendar slot UI) */
+.booking-dark-card {
+  background: rgba(6, 19, 27, 0.92);
+  border: 1px solid rgba(129, 210, 190, 0.22);
+  border-radius: 20px;
+  padding: 30px;
+  color: #ecf8f4;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.booking-dark-card h2,
+.booking-dark-card h3 {
+  color: #ffffff;
+}
+
+.booking-dark-card label {
+  color: rgba(236, 248, 244, 0.85);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.booking-dark-card .form-control {
+  background: rgba(10, 29, 38, 0.85);
+  border: 1px solid rgba(129, 210, 190, 0.24);
+  color: #ecf8f4;
+}
+
+.booking-dark-card .form-control:focus {
+  border-color: #43e49a;
+  box-shadow: 0 0 0 3px rgba(67, 228, 154, 0.16);
+}
+
+.booking-dark-card .form-control option {
+  background: #06131b;
+  color: #ecf8f4;
+}
+
+.selected-slot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(10, 29, 38, 0.8);
+  border: 1px solid rgba(85, 213, 255, 0.22);
+  margin: 16px 0 20px;
+  font-size: 0.86rem;
+}
+
+.selected-slot-bar span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(236, 248, 244, 0.65);
+}
+
+#time-slots {
+  background: rgba(4, 16, 24, 0.72);
+  border: 1px solid rgba(129, 210, 190, 0.16);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.footer-grid-5 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr;
+  gap: 32px;
+}
+
+@media (max-width: 1024px) {
+  .overview-split {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid-5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Animated 0-to-10 Counter Progress Bar */
+.counter-bar-wrap {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.counter-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  position: relative;
+}
+
+.counter-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #19b77a 0%, #43e49a 55%, #55d5ff 100%);
+  box-shadow: 0 0 12px rgba(67, 228, 154, 0.75);
+  will-change: width;
+}
+
+.counter-bar-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(236, 248, 244, 0.62);
+}
+
+.counter-bar-scale [data-bar-readout] {
+  color: #43e49a;
+  font-weight: 600;
+}
+
+
+/* Animated Vertical Bar Chart inside 6+ Years Experience Card */
+.years-bar-chart {
+  margin-top: 10px;
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 4px 2px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background-image: repeating-linear-gradient(to top,
+      transparent 0,
+      transparent 10px,
+      rgba(255, 255, 255, 0.06) 10px,
+      rgba(255, 255, 255, 0.06) 11px);
+}
+
+.years-bar-col {
+  flex: 1;
+  height: 0%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #55d5ff 0%, #43e49a 55%, #19b77a 100%);
+  box-shadow: 0 0 8px rgba(67, 228, 154, 0.35);
+  transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: height;
+}
+
+.years-bar-col:nth-child(even) {
+  background: linear-gradient(180deg, #43e49a 0%, #19b77a 100%);
+}
+
+.years-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(236, 248, 244, 0.56);
+}
+
+
+/* About Page — Our Story Metrics & Milestone Timeline */
+.story-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.story-stat-pill {
+  background: rgba(6, 19, 27, 0.92);
+  border: 1px solid rgba(67, 228, 154, 0.25);
+  border-radius: 14px;
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.story-stat-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: #43e49a;
+  line-height: 1.1;
+}
+
+.story-stat-pill span {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(236, 248, 244, 0.78);
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.timeline-card {
+  background: var(--surface-white);
+  border: 1px solid rgba(45, 110, 140, 0.16);
+  border-top: 3px solid var(--nt-teal);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-year {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--nt-teal);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.timeline-card h3 {
+  font-size: 1.08rem;
+  color: var(--ink-dark);
+  margin-bottom: 8px;
+}
+
+.timeline-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-body);
+  margin: 0;
+}
+
+.regions-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.region-chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #ecf8f4;
+  background: rgba(10, 29, 38, 0.78);
+  border: 1px solid rgba(85, 213, 255, 0.28);
+  padding: 9px 16px;
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+
+  .story-stats-strip,
+  .timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+
+  .story-stats-strip,
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Projects S-Curve Scroll Pathway, Zig-Zag Split Cards & Sticky Bottom Minimap
+   ========================================================================== */
+.route-section {
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.route-stage {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 0 60px;
+}
+
+.route-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.route-track-path {
+  fill: none;
+  stroke: rgba(45, 110, 140, 0.22);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.route-progress-path {
+  fill: none;
+  stroke: url(#routeGrad);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(25, 183, 122, 0.45));
+}
+
+.route-traveler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #43e49a 0%, #19b77a 42%, #0b2431 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 8px rgba(67, 228, 154, 0.18), 0 8px 26px rgba(6, 19, 27, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  will-change: transform;
+}
+
+.route-traveler svg {
+  width: 18px;
+  height: 18px;
+}
+
+.route-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 24% 76%;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+.route-row:last-child {
+  margin-bottom: 24px;
+}
+
+.route-row.is-hidden {
+  display: none !important;
+}
+
+.route-row.side-right-rail {
+  grid-template-columns: 76% 24%;
+}
+
+.route-row.side-right-rail .route-rail-col {
+  order: 2;
+}
+
+.route-row.side-right-rail .route-card-col {
+  order: 1;
+}
+
+.route-rail-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 80px;
+}
+
+.route-node-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid rgba(45, 110, 140, 0.45);
+  color: var(--nt-navy);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(6, 19, 27, 0.12);
+  transition: all 0.28s ease;
+  z-index: 3;
+}
+
+.route-row.is-reached .route-node-dot {
+  background: #06131b;
+  border-color: #43e49a;
+  color: #43e49a;
+  box-shadow: 0 0 0 6px rgba(67, 228, 154, 0.2), 0 6px 18px rgba(6, 19, 27, 0.28);
+  transform: scale(1.08);
+}
+
+.route-card-col {
+  padding: 0 10px;
+}
+
+.route-row-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+/* Split 2-Panel Project Card (matches reference anatomy) */
+.route-split-card {
+  background: #ffffff;
+  border: 1px solid rgba(45, 110, 140, 0.16);
+  border-radius: 20px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1.28fr 0.92fr;
+  gap: 14px;
+  box-shadow: 0 14px 36px rgba(10, 32, 48, 0.08);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.route-split-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(10, 32, 48, 0.13);
+  border-color: rgba(25, 183, 122, 0.35);
+}
+
+.route-card-left {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.route-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--nt-teal);
+}
+
+.route-card-left h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--ink-dark);
+  margin: 0;
+}
+
+.route-card-left p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-body);
+  margin: 0;
+}
+
+.route-card-scope {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--nt-muted);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(213, 239, 241, 0.45);
+  border-left: 3px solid var(--nt-teal);
+}
+
+.route-card-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.route-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #0b2431 0%, #2d6e8c 100%);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.route-view-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(45, 110, 140, 0.32);
+}
+
+/* Right Dark Dotted-Matrix Panel */
+.route-card-right {
+  position: relative;
+  border-radius: 14px;
+  background-color: #06131b;
+  background-image: radial-gradient(rgba(85, 213, 255, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 230px;
+  border: 1px solid rgba(85, 213, 255, 0.18);
+}
+
+.route-card-thumb {
+  width: 100%;
+  height: 146px;
+  overflow: hidden;
+  position: relative;
+}
+
+.route-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.route-split-card:hover .route-card-thumb img {
+  transform: scale(1.06);
+}
+
+.route-card-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(6, 19, 27, 0.1) 0%, rgba(6, 19, 27, 0.82) 100%);
+}
+
+.route-card-dark-meta {
+  position: relative;
+  z-index: 2;
+  padding: 12px 16px 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-dark-stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.route-dark-stats span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #43e49a;
+  margin-top: 2px;
+}
+
+.route-code-watermark {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: rgba(85, 213, 255, 0.28);
+  user-select: none;
+}
+
+/* Detached Full-Width Dark Pill Action Bar Underneath Card */
+.route-action-bar {
+  margin-top: 10px;
+  width: 100%;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(67, 228, 154, 0.24);
+  background: #06131b;
+  color: #ecf8f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.route-action-bar:hover {
+  background: #0d2735;
+  border-color: #43e49a;
+  transform: translateY(-1px);
+}
+
+.route-action-bar svg {
+  color: #43e49a;
+  transition: transform 0.2s ease;
+}
+
+.route-action-bar:hover svg {
+  transform: translateX(4px);
+}
+
+/* Sticky Floating Bottom Progress Minimap */
+.route-minimap {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 24px);
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(45, 110, 140, 0.22);
+  border-radius: 999px;
+  padding: 10px 22px;
+  box-shadow: 0 14px 38px rgba(6, 19, 27, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.route-minimap.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.route-minimap-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.route-minimap-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: rgba(45, 110, 140, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.route-minimap-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2d6e8c 0%, #19b77a 100%);
+  transition: width 0.22s ease;
+}
+
+.route-minimap-nodes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.minimap-node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(45, 110, 140, 0.35);
+  background: #ffffff;
+  color: var(--nt-navy);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.minimap-node.passed {
+  background: #2d6e8c;
+  border-color: #2d6e8c;
+  color: #ffffff;
+}
+
+.minimap-node.active {
+  background: #06131b;
+  border-color: #43e49a;
+  color: #43e49a;
+  transform: scale(1.14);
+}
+
+.route-minimap-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  transform: translateX(-50%);
+  background: #06131b;
+  color: #43e49a;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(6, 19, 27, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transition: left 0.22s ease, opacity 0.22s ease;
+  white-space: nowrap;
+}
+
+@media (max-width: 920px) {
+
+  .route-row,
+  .route-row.side-right-rail {
+    grid-template-columns: 52px 1fr;
+    margin-bottom: 56px;
+  }
+
+  .route-row.side-right-rail .route-rail-col {
+    order: 1;
+  }
+
+  .route-row.side-right-rail .route-card-col {
+    order: 2;
+  }
+
+  .route-split-card {
+    grid-template-columns: 1fr;
+  }
+
+  .route-minimap {
+    padding: 8px 14px;
+    max-width: 94vw;
+    overflow-x: auto;
+  }
+
+  .route-minimap-nodes {
+    gap: 8px;
+  }
+}
