@@ -1,8 +1,28 @@
-/* GeoProcess Consulting — Live Consultation Booking Widget (works on file:// and https://) */
+/* GeoProcess Consulting — Live Multi-Timezone Consultation Booking Widget */
 (function () {
   var BOOKING_API_URL =
     'https://script.google.com/macros/s/AKfycbzVSoIyLwVIO8qA0nYH_981tmQXNLDY-aRKAe08x7_4u077ZmUHQ_QDHPYvUKkwxMtT/exec';
   var BUSINESS_TZ = 'Asia/Kolkata';
+
+  var COMMON_TIMEZONES = [
+    { value: 'Asia/Kolkata', label: 'India Standard Time (Asia/Kolkata · IST)' },
+    { value: 'America/New_York', label: 'US Eastern Time (America/New_York)' },
+    { value: 'America/Chicago', label: 'US Central Time (America/Chicago)' },
+    { value: 'America/Denver', label: 'US Mountain Time (America/Denver)' },
+    { value: 'America/Los_Angeles', label: 'US Pacific Time (America/Los_Angeles)' },
+    { value: 'America/Toronto', label: 'Canada Eastern (America/Toronto)' },
+    { value: 'Europe/London', label: 'United Kingdom (Europe/London)' },
+    { value: 'Europe/Berlin', label: 'Central Europe (Europe/Berlin)' },
+    { value: 'Europe/Paris', label: 'France / CET (Europe/Paris)' },
+    { value: 'Asia/Dubai', label: 'UAE / Gulf (Asia/Dubai · GST)' },
+    { value: 'Asia/Riyadh', label: 'Saudi Arabia (Asia/Riyadh · AST)' },
+    { value: 'Asia/Singapore', label: 'Singapore (Asia/Singapore · SGT)' },
+    { value: 'Australia/Sydney', label: 'Australia Eastern (Australia/Sydney)' },
+    { value: 'Australia/Brisbane', label: 'Australia Brisbane (Australia/Brisbane)' },
+    { value: 'Australia/Perth', label: 'Australia Western (Australia/Perth)' },
+    { value: 'Pacific/Auckland', label: 'New Zealand (Pacific/Auckland)' },
+    { value: 'UTC', label: 'Coordinated Universal Time (UTC)' }
+  ];
 
   function getTodayDateKey(tz) {
     try {
@@ -56,6 +76,19 @@
     }
   }
 
+  function getTzShortName(dateObj, tz) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        timeZoneName: 'short',
+      }).formatToParts(dateObj);
+      var tzPart = parts.find(function (p) { return p.type === 'timeZoneName'; });
+      return tzPart ? tzPart.value : tz;
+    } catch (e) {
+      return tz;
+    }
+  }
+
   function parseIstSlotToDate(dateKey, timeStr) {
     var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
     if (!dm) return null;
@@ -66,7 +99,6 @@
     var min = parseInt(m24[2], 10);
     if (/pm/i.test(t) && h < 12) h += 12;
     if (/am/i.test(t) && h === 12) h = 0;
-    // IST is UTC+05:30 (330 minutes ahead of UTC)
     var utcMs = Date.UTC(+dm[1], +dm[2] - 1, +dm[3], h, min) - 330 * 60000;
     return new Date(utcMs);
   }
@@ -116,27 +148,45 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var dateInput = document.getElementById('booking-date');
+    var tzSelect = document.getElementById('booking-timezone');
+    var tzBadge = document.getElementById('booking-tz-active');
     var form = document.getElementById('booking-form');
     if (!dateInput || !form) return;
 
-    var userTz = 'Asia/Kolkata';
+    var detectedTz = 'Asia/Kolkata';
     try {
-      userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
+      detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
     } catch (e) {}
 
-    // Update hardcoded UTC timezone labels with real detected browser timezone
-    document.querySelectorAll('strong').forEach(function (el) {
-      if (el.textContent.indexOf('Coordinated Universal Time') !== -1) {
-        el.textContent = userTz;
-      }
-    });
-    document.querySelectorAll('p').forEach(function (el) {
-      if (el.textContent.indexOf('from your browser/device (UTC)') !== -1) {
-        el.textContent = el.textContent.replace('(UTC)', '(' + userTz + ')');
-      }
-    });
+    var userTz = detectedTz;
 
-    // Find slot container and selected slot label
+    // Populate timezone selector with auto-detected + global engineering timezones
+    if (tzSelect) {
+      tzSelect.innerHTML = '';
+      var hasDetected = COMMON_TIMEZONES.some(function (z) { return z.value === detectedTz; });
+      if (!hasDetected) {
+        var autoOpt = document.createElement('option');
+        autoOpt.value = detectedTz;
+        autoOpt.textContent = detectedTz + ' (Auto-detected)';
+        tzSelect.appendChild(autoOpt);
+      }
+      COMMON_TIMEZONES.forEach(function (z) {
+        var opt = document.createElement('option');
+        opt.value = z.value;
+        opt.textContent = z.value === detectedTz ? z.label + ' — Detected' : z.label;
+        tzSelect.appendChild(opt);
+      });
+      tzSelect.value = userTz;
+    }
+
+    function updateTzLabels() {
+      var shortTz = getTzShortName(new Date(), userTz);
+      if (tzBadge) {
+        tzBadge.textContent = userTz + ' (' + shortTz + ')';
+      }
+    }
+    updateTzLabels();
+
     var slotsContainer =
       document.getElementById('time-slots') ||
       document.querySelector('[aria-live="polite"]');
@@ -147,10 +197,9 @@
       }
     });
 
-    // Create message box inside form
     var msgBox = document.createElement('div');
     msgBox.id = 'gp-booking-status';
-    msgBox.style.cssText = 'display:none;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;';
+    msgBox.style.cssText = 'display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;';
     form.appendChild(msgBox);
 
     function showStatus(text, isError) {
@@ -175,7 +224,7 @@
         selectedLabel.style.color = 'rgba(236,248,244,0.65)';
       } else {
         selectedLabel.textContent =
-          selectedSlot.date + ' · ' + selectedSlot.localLabel + ' (' + selectedSlot.istLabel + ' IST)';
+          selectedSlot.localDate + ' · ' + selectedSlot.localLabel + ' ' + selectedSlot.tzShort + ' (' + selectedSlot.istLabel + ' IST)';
         selectedLabel.style.color = '#43e49a';
       }
     }
@@ -186,25 +235,23 @@
 
       if (!slotList || !slotList.length) {
         var empty = document.createElement('p');
-        empty.style.cssText = 'font-size:14px;color:rgba(236,248,244,0.7);margin:8px 0;';
-        empty.textContent = 'No open times found for this date. Please pick another day.';
+        empty.style.cssText = 'font-size:14px;color:rgba(236,248,244,0.72);margin:8px 0;';
+        empty.textContent = 'No open times found for this date in ' + userTz + '. Please pick another day.';
         slotsContainer.appendChild(empty);
         return;
       }
 
       var grid = document.createElement('div');
-      grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;';
+      grid.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;';
 
       slotList.forEach(function (slot) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.style.cssText =
-          'padding:11px 12px;border-radius:12px;border:1px solid rgba(129,210,190,0.22);background:rgba(10,29,38,0.65);color:#ecf8f4;text-align:left;cursor:pointer;transition:all .18s ease;';
         btn.innerHTML =
           '<div style="font-size:13px;font-weight:700;color:#ecf8f4;">' +
           slot.localLabel +
           '</div>' +
-          '<div style="font-size:11px;font-family:monospace;color:#55d5ff;margin-top:2px;">' +
+          '<div style="font-size:11px;font-family:monospace;color:#55d5ff;margin-top:3px;">' +
           slot.istLabel +
           ' IST</div>';
 
@@ -212,7 +259,7 @@
           selectedSlot = slot;
           grid.querySelectorAll('button').forEach(function (b) {
             b.style.borderColor = 'rgba(129,210,190,0.22)';
-            b.style.background = 'rgba(10,29,38,0.65)';
+            b.style.background = 'rgba(10,29,38,0.72)';
             b.style.boxShadow = 'none';
           });
           btn.style.borderColor = '#43e49a';
@@ -228,27 +275,84 @@
 
       if (sourceNote) {
         var note = document.createElement('p');
-        note.style.cssText = 'font-size:11px;color:rgba(155,180,180,0.8);margin:10px 0 0;';
+        note.style.cssText = 'font-size:11px;color:rgba(155,180,180,0.82);margin:12px 0 0;';
         note.textContent = sourceNote;
         slotsContainer.appendChild(note);
       }
     }
 
-    function buildSlotsFromApi(selectedDate, rawTimes) {
+    function getLocalDateKey(dt, tz) {
+      try {
+        var parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: tz,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(dt);
+        var v = {};
+        parts.forEach(function (p) { if (p.type !== 'literal') v[p.type] = p.value; });
+        return v.year + '-' + v.month + '-' + v.day;
+      } catch (e) {
+        return getTodayDateKey(tz);
+      }
+    }
+
+    function isSundayDateKey(dateKey) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+      if (!m) return false;
+      return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay() === 0;
+    }
+
+    function normalizeHm(tStr) {
+      var m = /^(\d{1,2}):(\d{2})/.exec(String(tStr || '').trim());
+      if (!m) return '';
+      var h = parseInt(m[1], 10);
+      var min = parseInt(m[2], 10);
+      if (/pm/i.test(tStr) && h < 12) h += 12;
+      if (/am/i.test(tStr) && h === 12) h = 0;
+      return String(h).padStart(2, '0') + ':' + String(min).padStart(2, '0');
+    }
+
+    function getAll24HourPairs() {
+      var pairs = [];
+      for (var h = 0; h < 24; h++) {
+        var hStr = String(h).padStart(2, '0');
+        var nextH = String((h + 1) % 24).padStart(2, '0');
+        pairs.push([hStr + ':00', hStr + ':30']);
+        pairs.push([hStr + ':30', nextH + ':00']);
+      }
+      return pairs;
+    }
+
+    function build24HourSlotsForDate(selectedDate, bookedByKey) {
+      var keys = [addDays(selectedDate, -1), selectedDate, addDays(selectedDate, 1)];
+      var allPairs = getAll24HourPairs();
       var list = [];
-      rawTimes.forEach(function (item) {
-        var tStr = typeof item === 'string' ? item : item && (item.start || item.time || item.slot || item.label);
-        if (!tStr) return;
-        var dt = parseIstSlotToDate(selectedDate, tStr);
-        var istLabel = dt ? formatTimeForTz(dt, BUSINESS_TZ) : tStr;
-        var localLabel = dt ? formatTimeForTz(dt, userTz) : tStr;
-        list.push({
-          date: selectedDate,
-          time: typeof item === 'string' ? item : (item.start || item.time || tStr),
-          istLabel: istLabel,
-          localLabel: localLabel,
+      keys.forEach(function (key) {
+        // Sunday (IST) is a weekly holiday
+        if (isSundayDateKey(key)) return;
+        var bookedSet = (bookedByKey && bookedByKey[key]) || {};
+        allPairs.forEach(function (pair) {
+          if (bookedSet[pair[0]]) return;
+          var dt = parseIstSlotToDate(key, pair[0]);
+          var endDt = pair[1] === '00:00'
+            ? parseIstSlotToDate(addDays(key, 1), '00:00')
+            : parseIstSlotToDate(key, pair[1]);
+          if (!dt || !endDt) return;
+          if (getLocalDateKey(dt, userTz) !== selectedDate) return;
+          if (dt.getTime() < Date.now() + 10 * 60000) return;
+          list.push({
+            date: key,
+            localDate: selectedDate,
+            time: pair[0],
+            ts: dt.getTime(),
+            tzShort: getTzShortName(dt, userTz),
+            localLabel: formatTimeForTz(dt, userTz) + ' – ' + formatTimeForTz(endDt, userTz),
+            istLabel: formatTimeForTz(dt, BUSINESS_TZ) + ' – ' + formatTimeForTz(endDt, BUSINESS_TZ),
+          });
         });
       });
+      list.sort(function (a, b) { return a.ts - b.ts; });
       return list;
     }
 
@@ -257,12 +361,20 @@
       var mySeq = ++reqSeq;
       selectedSlot = null;
       updateSelectedDisplay();
-      slotsContainer.innerHTML =
-        '<p style="font-size:14px;color:#43e49a;margin:8px 0;">Loading available times for ' +
-        selectedDate +
-        '...</p>';
+      var shortTz = getTzShortName(new Date(), userTz);
 
-      // Fetch live availability via JSONP (same endpoint as GeoProcess_Consulting-main)
+      // Show immediate clear message if the visitor picks Sunday
+      if (isSundayDateKey(selectedDate)) {
+        slotsContainer.innerHTML =
+          '<p style="font-size:14px;color:#ffd27d;margin:8px 0;">Sundays are our weekly holiday. Please select any day Monday through Saturday for 24-hour international booking.</p>';
+        return;
+      }
+
+      slotsContainer.innerHTML =
+        '<p style="font-size:14px;color:#43e49a;margin:8px 0;">Loading 24-hour international slots for ' +
+        selectedDate +
+        ' (' + userTz + ' · ' + shortTz + ')...</p>';
+
       var prevKey = addDays(selectedDate, -1);
       var nextKey = addDays(selectedDate, 1);
 
@@ -272,7 +384,7 @@
         fetchAvailabilityJsonp(nextKey),
       ]).then(function (results) {
         if (mySeq !== reqSeq) return;
-        var combined = [];
+        var bookedByKey = {};
         var anyLive = false;
 
         results.forEach(function (res, idx) {
@@ -284,78 +396,54 @@
           if (data.success === false || !Array.isArray(times)) return;
           anyLive = true;
 
+          if (!bookedByKey[key]) bookedByKey[key] = {};
           times.forEach(function (item) {
-            if (item && typeof item === 'object' && typeof item.available === 'boolean' && item.available !== true) {
-              return;
+            if (item && typeof item === 'object' && item.available === false) {
+              var hm = normalizeHm(item.start || item.time || item.slot);
+              if (hm) bookedByKey[key][hm] = true;
             }
-            var tStr = typeof item === 'string' ? item : item && (item.start || item.time || item.slot);
-            if (!tStr) return;
-            var dt = parseIstSlotToDate(key, tStr);
-            if (!dt) return;
-            // Filter strictly to slots falling on the user's selected local date
-            var localKey = getTodayDateKey(userTz);
-            try {
-              var parts = new Intl.DateTimeFormat('en-CA', {
-                timeZone: userTz,
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-              }).formatToParts(dt);
-              var v = {};
-              parts.forEach(function (p) { if (p.type !== 'literal') v[p.type] = p.value; });
-              localKey = v.year + '-' + v.month + '-' + v.day;
-            } catch (e) {}
-            if (localKey !== selectedDate) return;
-            if (dt.getTime() < Date.now() + 10 * 60000) return;
-
-            var endStr = item && typeof item === 'object' ? item.end : null;
-            var endDt = endStr ? parseIstSlotToDate(key, endStr) : null;
-            if (endDt && endDt.getTime() < dt.getTime()) endDt = new Date(endDt.getTime() + 86400000);
-            combined.push({
-              date: key,
-              time: tStr,
-              ts: dt.getTime(),
-              localLabel: endDt
-                ? formatTimeForTz(dt, userTz) + ' – ' + formatTimeForTz(endDt, userTz)
-                : formatTimeForTz(dt, userTz),
-              istLabel: endDt
-                ? formatTimeForTz(dt, BUSINESS_TZ) + ' – ' + formatTimeForTz(endDt, BUSINESS_TZ)
-                : formatTimeForTz(dt, BUSINESS_TZ),
-            });
           });
+          if (Array.isArray(data.bookedSlots)) {
+            data.bookedSlots.forEach(function (b) {
+              var hm = normalizeHm(typeof b === 'string' ? b : (b && (b.start || b.time)));
+              if (hm) bookedByKey[key][hm] = true;
+            });
+          }
         });
 
-        combined.sort(function (a, b) { return a.ts - b.ts; });
-
-        if (anyLive) {
-          renderSlots(combined, 'Live availability loaded from Google Calendar.');
-        } else {
-          // Graceful fallback if opened offline or Apps Script is blocked
-          var fallbackTimes = [
-            '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00',
-          ];
-          renderSlots(
-            buildSlotsFromApi(selectedDate, fallbackTimes),
-            'Showing standard consultation times (IST). Live calendar could not be reached right now.'
-          );
-        }
+        var combined = build24HourSlotsForDate(selectedDate, bookedByKey);
+        var note = anyLive
+          ? '24-hour international availability (Mon–Sat, Sunday holiday) · Synced with Google Calendar in ' + userTz + ' (' + shortTz + ').'
+          : '24-hour international availability (Mon–Sat, Sunday holiday) · Displayed in ' + userTz + ' (' + shortTz + ').';
+        renderSlots(combined, note);
       });
     }
 
     var todayKey = getTodayDateKey(userTz);
     dateInput.min = todayKey;
     if (!dateInput.value) {
-      dateInput.value = todayKey;
+      dateInput.value = isSundayDateKey(todayKey) ? addDays(todayKey, 1) : todayKey;
     }
 
     dateInput.addEventListener('change', function () {
       loadSlots(dateInput.value);
     });
 
-    // Load immediately for the default date
+    if (tzSelect) {
+      tzSelect.addEventListener('change', function () {
+        userTz = tzSelect.value || detectedTz;
+        updateTzLabels();
+        var newMin = getTodayDateKey(userTz);
+        dateInput.min = newMin;
+        if (!dateInput.value || dateInput.value < newMin) {
+          dateInput.value = newMin;
+        }
+        loadSlots(dateInput.value);
+      });
+    }
+
     loadSlots(dateInput.value);
 
-    // Handle booking form submit directly against Apps Script
     form.addEventListener(
       'submit',
       function (e) {
@@ -389,7 +477,8 @@
           service: service,
           date: selectedSlot.date,
           time: selectedSlot.time,
-          details: details,
+          timezone: userTz,
+          details: details ? details + ' [Client TZ: ' + userTz + ']' : '[Client TZ: ' + userTz + ']',
         };
 
         fetch(BOOKING_API_URL, {
@@ -402,10 +491,8 @@
             if (res && res.success) {
               showStatus(
                 'Consultation confirmed for ' +
-                  selectedSlot.localLabel +
-                  ' (' +
-                  selectedSlot.istLabel +
-                  ' IST). Check your email for calendar details.',
+                  selectedSlot.localDate + ' · ' + selectedSlot.localLabel + ' ' + selectedSlot.tzShort +
+                  ' (' + selectedSlot.istLabel + ' IST). Check your email for calendar details.',
                 false
               );
               form.reset();
